@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "srt-from-tts"
+version = "0.1.0"
+description = "Generate synced SRT/VTT subtitles for any audio file. Lightweight wrapper around faster-whisper, designed for clean TTS output."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "TTS.ai", email = "hello@tts.ai" }
+]
+keywords = ["srt", "vtt", "subtitles", "tts", "whisper", "alignment", "captions", "webvtt"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = []
+
+[project.optional-dependencies]
+whisper = ["faster-whisper>=1.0"]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://tts.ai"
+Repository = "https://github.com/ttsaigit/srt-from-tts"
+Issues = "https://github.com/ttsaigit/srt-from-tts/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["srt_from_tts*"]
+exclude = ["tests*"]
